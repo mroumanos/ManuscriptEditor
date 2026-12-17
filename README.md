@@ -5,7 +5,7 @@
 <h1 align="center">Manuscript Editor</h1>
 
 <p align="center">
-  <b>One source manuscript, adapted to every journal.</b><br>
+  <b>Manuscript development and management made simpler.</b><br>
   A native, account-free macOS app for scientific writing.
 </p>
 
@@ -18,63 +18,75 @@
 
 ---
 
-Scientific papers rarely go to one journal. Each submission wants its own word
-limits, sections, citation style, spacing, and file format — and keeping N
-copies of the same paper in sync by hand is how errors are born. Manuscript
-Editor keeps **one source manuscript** and derives journal-specific **cuts**
-from it: each cut re-expresses the *presentation*, never the underlying
-content or data, and every cut is checked live against its journal's actual
-requirements.
+The process of building scientific manuscripts journals is already a heavy 
+process. When considering submitting to multiple journals, or simply form-
+fitting the content of your research into a single journal, the lift can be 
+excessive. Each journal carries its own constraints on word counts, sections, 
+citation styles, spacing, more. Being able to build a manuscript that best 
+captures your research and separately adapt it to fit the right journals 
+should not be such a lift. Manuscript Editor keeps **one source manuscript** 
+and derives journal-specific **cuts** from it. Each cut is simply an adaptation 
+of the original, molding parts necessary to 
 
-No account. No cloud dependency. No telemetry. A manuscript is a folder on
-your disk; Git remotes and AI services are optional, bring-your-own
-integrations.
+## Inspiration
+
+I built this following my re-introduction back to academic research, where I 
+experienced a series of desk rejections on a single manuscript. It eventually 
+got accepted, but it cost a significant effort of administrative work without 
+changing the content or purpose of the research. Coming from the tech industry, 
+I wanted firstly make this an app for me and my future work, but found it 
+can apply to others. It's privacy-first (so, no account required), works locally 
+and remotely (with GitHub), uses your choice of AI model (local, ChatGPT, Claude,
+Ollama, more). This project should be considered a seed with, and with more 
+interest, I plan to expand compatibility to more users -- other OSs along with 
+global web access and services.
 
 ## One manuscript, many journals
 
-Every journal — including the Source — keeps its own save-point history.
-Lineage edges record which version each cut derives from, with explicit
-per-edge sync and rollback, locally and against an optional Git remote.
+You write the paper once, as the Source, and add a journal for each place you
+want to submit it. Each journal gets its own copy of the paper (a cut) that you
+can edit without affecting the Source or the other journals. When the Source
+changes, you choose which journals to update and when. Every journal, including
+the Source, has its own saved versions, so you can go back to an earlier one.
 
-A journal is an instance of a **template** — a venue's instructions, the
-sections it wants (with its own boilerplate, title-page layout and
-submission questions), its tests, and its export outline. Templates are
-edited in a tab of their own and travel with every manuscript that uses them.
+Each journal is initialized from a **template**, which holds that journal's
+instructions, required sections, submission checks, and export settings. You can
+edit a template and reuse it for other manuscripts.
 
 ![Overview with journals and lineage](screenshots/overview-lineage.png)
 
 ## Compare everything side by side
 
-Open the Source and any cuts as tabs, then compare them pane by pane — the
-same section, checklist, or bibliography rendered per journal, each editable
-in place. Editors display each journal's **export typography** (face, size,
-spacing, line numbers), scaled by a personal display zoom that never touches
-the file.
+Open the Source and any of your journals as tabs and view them next to each
+other. You can compare the same section, checklist, or bibliography across
+journals, and edit any of them right there.
+
+You can view and edit the manuscript any format you want, but the export 
+will apply what's needed for the journal (structure, font, spacing, etc.).
 
 ![Two journal cuts of the same section side by side](screenshots/editors-compare.png)
 
 ## Live submission checks
 
-A journal's requirements become a live pass/fail checklist: word and asset
-limits, required sections, export typography, reference completeness, figure
-DPI, and more — plus manual checkboxes for the rules only a human can verify.
-Failures that the app can repair carry a one-click Fix.
+Each journal has a checklist of its requirements, such as word limits, figure
+and table limits, required sections, formatting, references, and figure
+resolution. It updates as you write, so you can see what passes and what still
+needs work.
 
 ![PLOS ONE and Science checklists compared](screenshots/checks-compare.png)
 
 ## Data lives once
 
 Raw data (CSV → SQLite, images) is imported once into a central Data library
-and *referenced* by figures and tables through SQL. A data-linked table is
-populated by its query — restyle the cells (bold, highlight, alignment) while
-the data supplies the values, or disconnect to a fully manual spreadsheet-style
-grid. Column aliases become printed headers.
+and *referenced* by figures and tables through SQL. Visualizations, like a 
+table, are populated by a query without mutating the original data, and can 
+be reused as many times as needed.
 
 ![A data-linked table with its SQL query](screenshots/table-data.png)
 
-Figures work the same way: a chart is a query. Pick the chart type and
-palette, and the figure re-draws live as the SQL changes — the same rendering
-the export uses.
+Figures work in the same way: pick a chart type and palette, and the figure 
+re-draws live as the SQL changes. Again, the source data remains immutable 
+and can be used across multiple figures and journals.
 
 ![A chart figure driven by SQL](screenshots/figure-chart.png)
 
